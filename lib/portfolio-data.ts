@@ -114,55 +114,52 @@ export const projects: Project[] = [
   },
   {
     id: 3,
-    slug: "recordatorio-app",
-    title: "Recordatorio App",
+    slug: "calculadora-horas-jornadas",
+    title: "Calculadora de Horas y Jornadas (PWA)",
     shortDescription:
-      "Aplicación MERN (Node.js, Express, MongoDB, Next.js) con alertas automatizadas vía WhatsApp Cloud API y Firebase Push.",
+      "Aplicación web progresiva en React, TypeScript y Tailwind CSS para el control de jornadas laborales, cálculo de pagos y exportación estilizada a Excel.",
     description:
-      "Aplicación para gestión de tareas con sistema automatizado de notificaciones vía WhatsApp y Push.",
+      "Herramienta web instalable diseñada para registrar horarios de entrada y salida por semanas, calcular horas trabajadas y montos a cobrar en tiempo real, y generar reportes listos en formato Excel.",
     challenge:
-      "Los usuarios necesitaban un sistema proactivo que garantizara el cumplimiento de plazos mediante alertas multicanal automatizadas.",
+      "Eliminar el cálculo manual de horas y evitar errores frecuentes de digitación en turnos AM/PM o pérdidas de información al cerrar el navegador, sin depender de un servidor ni comprometer la privacidad de los registros.",
     solution:
-      "Backend en Node.js/Express con workers programados para calcular vencimientos e integración con APIs de mensajería y notificaciones push, todo documentado con Swagger y desplegado en un entorno Dockerizado. Todo el stack MERN (MongoDB, Express, React/Next, Node) para una solución full-stack moderna y escalable.",
+      "Desarrollo de una Single Page Application (SPA) y PWA con React, TypeScript y Tailwind CSS. Incorpora selectores horarios personalizados de 12 horas con validaciones preventivas, persistencia automática en localStorage y generación de hojas de cálculo con estilos mediante ExcelJS.",
     highlights: [
       {
-        title: "Notificaciones Multicanal",
+        title: "Experiencia UX/UI y Validación Preventiva",
         description:
-          "Integración compleja con WhatsApp Cloud API (Meta) y Firebase Cloud Messaging para alertas push y mensajes programados (3 días antes).",
+          "Selector de 12 horas a medida con bloqueo inteligente de cambio AM/PM hasta definir la hora y modal de verificación con cuenta regresiva previo a la exportación para evitar errores humanos.",
       },
       {
-        title: "Arquitectura Escalable",
+        title: "Generación de Reportes Excel en el Cliente",
         description:
-          "API documentada con Swagger/OpenAPI 3.0, autenticación JWT segura y base de datos MongoDB optimizada para documentos flexibles.",
+          "Integración con ExcelJS y FileSaver para construir archivos .xlsx con encabezados estilizados, bordes, subtotales semanales y resumen final de cobro directamente desde el navegador.",
       },
       {
-        title: "Infraestructura como Código",
+        title: "Arquitectura PWA y Persistencia Local",
         description:
-          "Entorno de desarrollo y producción estandarizado mediante Docker y Docker Compose para el stack MERN (MongoDB, Express, React/Next, Node).",
+          "Soporte de instalación nativa mediante la API beforeinstallprompt y sincronización automática con localStorage para conservar tarifas y registros sin necesidad de backend.",
       },
     ],
     technologies: [
-      "Node.js 20",
-      "Express",
-      "MongoDB",
-      "WhatsApp API",
-      "Firebase FCM",
-      "Docker",
-      "Swagger",
-      "Next.js",
       "React",
       "TypeScript",
+      "Tailwind CSS",
+      "Vite",
+      "ExcelJS",
+      "PWA",
+      "LocalStorage",
     ],
-    github: "https://github.com/Recordatorio-app/Recordatorio-app-backend",
-    demo: "https://recordatorio-app.vercel.app/",
-    lastModified: "2026-11-25",
+    github: "https://github.com/JOAOTIX/Calculardor.pago",
+    demo: "https://calculardora-pago.vercel.app/",
+    lastModified: "2026-12-08",
   },
 ];
 
 export const skills: Record<string, string[]> = {
   Lenguajes: [
     "Java (17, 21)",
-    "SQL",
+    "SQL & PL/SQL",
     "JavaScript",
     "TypeScript",
     "HTML & CSS",
@@ -174,61 +171,93 @@ export const skills: Record<string, string[]> = {
     "Spring Security",
     "React",
     "Next.js",
+    "Angular",
     "Node.js",
     "Express.js",
-    "Bootstrap",
     "Tailwind CSS",
+    "Bootstrap",
     "WordPress",
   ],
-  "Bases de Datos": ["PostgreSQL", "MySQL", "MongoDB"],
+  "Bases de Datos": [
+    "Oracle",
+    "SQL Server",
+    "PostgreSQL",
+    "MySQL",
+    "MongoDB",
+    "DynamoDB",
+  ],
   Seguridad: ["JWT", "Encryption (AES, RSA)", "CORS & CSRF"],
-  "DevOps & Cloud": ["Docker", "AWS (EC2)", "Linux"],
-  "Patrones & Arquitectura": ["MVC", "SOLID", "Monolitos"],
+  "DevOps, Cloud & Monitoreo": [
+    "Docker",
+    "AWS (EC2, S3, Lambda, API Gateway)",
+    "Terraform",
+    "Prometheus & Grafana",
+    "Cloudflare",
+    "Linux",
+  ],
+  "Patrones & Arquitectura": ["API REST", "Serverless", "MVC", "SOLID"],
   Herramientas: [
     "Git & GitHub",
-    "Visual Studio Code",
     "IntelliJ IDEA",
+    "Visual Studio Code",
+    "DBeaver",
     "Postman",
     "Docker Compose",
     "Figma",
     "Jira",
-    "MySQL Workbench",
   ],
 };
 
 export const experience = [
   {
+    period: "2026 - Actualidad",
+    title: "Asistente de Sistemas",
+    company: "Movil Bus S.A.C.",
+    description:
+      "Brindo soporte técnico y funcional sobre sistemas corporativos, resolviendo incidencias de datos mediante consultas SQL/PL-SQL, administrando flujos de aprobación empresariales y monitoreando servidores de producción y QA con Prometheus y Grafana.",
+  },
+  {
     period: "2024 - 2025",
     title: "Junior Full Stack Developer",
     company: "Tuberias Peruanito S.A.C.",
     description:
-      "Desarrollé e implementé un E-commerce con dashboard administrativo completo utilizando Java (Spring Boot) para el backend y React (TypeScript) + Vite para el frontend. Implementé funcionalidades clave como gestión de productos, usuarios, categorías y cotizaciones.",
+      "Desarrollé e implementé un E-commerce con dashboard administrativo completo utilizando Java (Spring Boot) para el backend y React (TypeScript) + Vite para el frontend, gestionando catálogos, usuarios, categorías y generación de cotizaciones.",
+  },
+];
+
+export const education = [
+  {
+    period: "2026 - Actualidad",
+    title: "Ingeniería de Sistemas",
+    institution: "Universidad Tecnológica del Perú (UTP)",
+    description:
+      "Formación universitaria enfocada en arquitectura de software, gestión de sistemas de información, bases de datos y optimización de procesos empresariales.",
   },
   {
-    period: "2026 - actualidad",
-    title: "Asistente de Sistemas",
-    company: "Movil Bus S.A.C.",
+    period: "2023 - 2025",
+    title: "Técnico en Desarrollo de Software",
+    institution: "SENATI",
     description:
-      "Asistente de sistemas en entornos empresariales, brindando asistencia a usuarios finales, resolviendo incidencias mediante consultas SQL y reportando incidencias con los sistemas desarrollados.",
+      "Carrera técnica orientada al desarrollo de aplicaciones web y empresariales, programación orientada a objetos, diseño de bases de datos relacionales y despliegue de soluciones.",
   },
 ];
 
 export const certificates = [
   {
-    period: "2025",
-    title: "Programación con Java Standard",
-    company: "Fundación Telefónica del Perú",
+    period: "2026",
+    title: "AWS Fundamentals",
+    company: "InGenio Learning",
     description:
-      "Completé un curso de Java Standard, adquiriendo conocimientos fundamentales en programación orientada a objetos, estructuras de datos y manejo de excepciones.",
-    link: "https://drive.google.com/file/d/169nmWFgtKHefbiU97iBzNt_3RNFdlRRS/view?usp=drive_link",
+      "Completé un curso de AWS Fundamentals (21 horas), adquiriendo conocimientos prácticos en arquitectura en la nube, servicios principales de AWS, despliegue y gestión de infraestructura.",
+    link: "https://drive.google.com/file/d/1RwuneU19qOdsmWReGZ7oj7BZlKmuw1zT/view?usp=sharing",
   },
   {
-    period: "2024",
-    title: "Java Foundations",
-    company: "Oracle Academy",
+    period: "2026",
+    title: "Programación Back y Front End (Spring Boot / Angular)",
+    company: "InGenio Learning",
     description:
-      "Completé un curso de Java Foundations, adquiriendo conocimientos básicos en programación orientada a objetos y fundamentos de Java.",
-    link: "https://drive.google.com/file/d/1oBNs1P_xAsa97PjMhYGzEorhAEIfDDh_/view?usp=drive_link",
+      "Completé un curso de Programación Back y Front End (24 horas), desarrollando aplicaciones full-stack integrando APIs REST en Spring Boot con interfaces modernas en Angular.",
+    link: "https://drive.google.com/file/d/1aqwXRlcEkSO9hLZ0jr2ozWvZU2-TiKcO/view?usp=drive_link",
   },
   {
     period: "2026",
@@ -239,12 +268,12 @@ export const certificates = [
     link: "https://drive.google.com/file/d/1Yw_NpaLRtN3NXhOD3Q3tDS4PhEdPjJSj/view?usp=drive_link",
   },
   {
-    period: "2024",
-    title: "Database Programming with SQL",
-    company: "Oracle Academy",
+    period: "2025",
+    title: "Programación con Java Standard",
+    company: "Fundación Telefónica del Perú",
     description:
-      "Completé un curso de Database Programming with SQL, adquiriendo habilidades en la creación y gestión de bases de datos relacionales utilizando SQL.",
-    link: "https://drive.google.com/file/d/1WDSzZ3gBG9va7IvMys33nA1gcawBidDH/view?usp=drive_link",
+      "Completé un curso de Java Standard, adquiriendo conocimientos fundamentales en programación orientada a objetos, estructuras de datos y manejo de excepciones.",
+    link: "https://drive.google.com/file/d/169nmWFgtKHefbiU97iBzNt_3RNFdlRRS/view?usp=drive_link",
   },
   {
     period: "2025",
@@ -269,5 +298,21 @@ export const certificates = [
     description:
       "Completé un curso de Diseño web con HTML5 y CSS, adquiriendo conocimientos fundamentales en la creación de páginas web estáticas y estilos visuales.",
     link: "https://drive.google.com/file/d/1WN2fvn0HjHC_2JBsVK0PG-kqilZkgOIj/view?usp=drive_link",
+  },
+  {
+    period: "2024",
+    title: "Java Foundations",
+    company: "Oracle Academy",
+    description:
+      "Completé un curso de Java Foundations, adquiriendo conocimientos básicos en programación orientada a objetos y fundamentos de Java.",
+    link: "https://drive.google.com/file/d/1oBNs1P_xAsa97PjMhYGzEorhAEIfDDh_/view?usp=drive_link",
+  },
+  {
+    period: "2024",
+    title: "Database Programming with SQL",
+    company: "Oracle Academy",
+    description:
+      "Completé un curso de Database Programming with SQL, adquiriendo habilidades en la creación y gestión de bases de datos relacionales utilizando SQL.",
+    link: "https://drive.google.com/file/d/1WDSzZ3gBG9va7IvMys33nA1gcawBidDH/view?usp=drive_link",
   },
 ];

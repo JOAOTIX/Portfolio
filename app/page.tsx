@@ -1,11 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Github, Linkedin, Mail, ExternalLink, ArrowRight } from "lucide-react";
+import {
+  Github,
+  Linkedin,
+  Mail,
+  ExternalLink,
+  ArrowRight,
+  FileText,
+  GraduationCap,
+  Briefcase,
+} from "lucide-react";
 import { PortfolioNav } from "@/components/PortafolioNav";
 import {
   projects,
   skills,
   experience,
+  education,
   certificates,
 } from "@/lib/portfolio-data";
 
@@ -21,8 +31,12 @@ export default function PortfolioPage() {
       {/* Header */}
       <header className="border-b border-border">
         <div className="max-w-6xl mx-auto px-6 py-8 md:py-12">
-          <div className="flex justify-between items-start">
+          <div className="flex flex-col md:flex-row justify-between items-start gap-6">
             <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium mb-4">
+                <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                Lima, Perú • Full Stack & Cloud
+              </div>
               <h1 className="text-4xl md:text-5xl font-bold mb-2 text-balance">
                 Joao Urteaga Sanchez
               </h1>
@@ -36,31 +50,40 @@ export default function PortfolioPage() {
                 frontend.
               </p>
             </div>
-            <div className="flex gap-4">
+
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href="/cv-joao-urteaga.pdf"
+                download="CV - Joao Urteaga Sanchez.pdf"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:opacity-90 transition-opacity"
+              >
+                <FileText className="w-4 h-4" />
+                Descargar CV
+              </a>
               <a
                 href="https://github.com/JOAOTIX"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 rounded-lg hover:bg-secondary transition-colors"
+                className="p-2 rounded-lg border border-border hover:bg-secondary transition-colors"
                 aria-label="GitHub"
               >
-                <Github className="w-6 h-6" />
+                <Github className="w-5 h-5" />
               </a>
               <a
                 href="https://www.linkedin.com/in/joao-urteaga-sanchez-724740369"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 rounded-lg hover:bg-secondary transition-colors"
+                className="p-2 rounded-lg border border-border hover:bg-secondary transition-colors"
                 aria-label="LinkedIn"
               >
-                <Linkedin className="w-6 h-6" />
+                <Linkedin className="w-5 h-5" />
               </a>
               <a
                 href="mailto:joao.software.dev@gmail.com"
-                className="p-2 rounded-lg hover:bg-secondary transition-colors"
+                className="p-2 rounded-lg border border-border hover:bg-secondary transition-colors"
                 aria-label="Email"
               >
-                <Mail className="w-6 h-6" />
+                <Mail className="w-5 h-5" />
               </a>
             </div>
           </div>
@@ -184,129 +207,153 @@ export default function PortfolioPage() {
           </div>
         </section>
 
-        {/* Experience Section */}
-        <section id="experience" className="space-y-8 scroll-mt-24">
-          <h2 className="text-3xl font-bold">Experiencia Profesional</h2>
-          <div className="space-y-6">
-            {experience.map((job, idx) => (
-              <div key={idx} className="border-l-2 border-primary pl-6 pb-6">
-                <div className="flex justify-between items-start mb-2">
-                  <div>
-                    <h3 className="text-xl font-bold">{job.title}</h3>
-                    <p className="text-primary font-medium">{job.company}</p>
+        {/* Experience & Education Section */}
+        <section id="experience" className="space-y-12 scroll-mt-24">
+          <div className="grid md:grid-cols-2 gap-12">
+            {/* Experiencia */}
+            <div className="space-y-8">
+              <h2 className="text-3xl font-bold flex items-center gap-3">
+                <Briefcase className="w-7 h-7 text-primary" />
+                Experiencia
+              </h2>
+              <div className="space-y-6">
+                {experience.map((job, idx) => (
+                  <div
+                    key={idx}
+                    className="border-l-2 border-primary pl-6 pb-2"
+                  >
+                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                      {job.period}
+                    </span>
+                    <h3 className="text-xl font-bold mt-1">{job.title}</h3>
+                    <p className="text-primary font-medium mb-2">
+                      {job.company}
+                    </p>
+                    <p className="text-muted-foreground text-sm leading-relaxed">
+                      {job.description}
+                    </p>
                   </div>
-                  <span className="text-muted-foreground text-sm whitespace-nowrap">
-                    {job.period}
-                  </span>
-                </div>
-                <p className="text-muted-foreground leading-relaxed">
-                  {job.description}
-                </p>
+                ))}
               </div>
-            ))}
+            </div>
+
+            {/* Educación */}
+            <div id="education" className="space-y-8 scroll-mt-24">
+              <h2 className="text-3xl font-bold flex items-center gap-3">
+                <GraduationCap className="w-7 h-7 text-primary" />
+                Educación
+              </h2>
+              <div className="space-y-6">
+                {education.map((edu, idx) => (
+                  <div
+                    key={idx}
+                    className="border-l-2 border-primary pl-6 pb-2"
+                  >
+                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                      {edu.period}
+                    </span>
+                    <h3 className="text-xl font-bold mt-1">{edu.title}</h3>
+                    <p className="text-primary font-medium mb-2">
+                      {edu.institution}
+                    </p>
+                    <p className="text-muted-foreground text-sm leading-relaxed">
+                      {edu.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
         {/* Projects Section */}
         <section id="projects" className="space-y-8 scroll-mt-24">
-          <h2 className="text-3xl font-bold">Proyectos Destacados</h2>
-          <div className="space-y-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-2">
+            <h2 className="text-3xl font-bold">Proyectos Destacados</h2>
+            <p className="text-sm text-muted-foreground">
+              Explora la arquitectura y decisiones técnicas en cada caso de
+              estudio
+            </p>
+          </div>
+
+          <div className="grid gap-6">
             {projects.map((project) => (
               <article
                 key={project.id}
-                className="bg-card border border-border rounded-lg overflow-hidden hover:border-primary transition-colors"
+                className="bg-card border border-border rounded-lg p-6 md:p-8 hover:border-primary transition-colors flex flex-col justify-between"
               >
-                <div className="p-8">
-                  <h3 className="text-2xl font-bold mb-3">
-                    <Link
-                      href={`/proyectos/${project.slug}`}
-                      className="hover:text-primary transition-colors"
-                    >
-                      {project.title}
-                    </Link>
-                  </h3>
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h3 className="text-2xl font-bold">
+                      <Link
+                        href={`/proyectos/${project.slug}`}
+                        className="hover:text-primary transition-colors"
+                      >
+                        {project.title}
+                      </Link>
+                    </h3>
+                  </div>
+
                   <p className="text-muted-foreground mb-6 leading-relaxed">
                     {project.description}
                   </p>
 
-                  <div className="space-y-6 mb-6">
-                    <div>
-                      <h4 className="font-bold text-primary mb-2">
-                        El Desafío
-                      </h4>
-                      <p className="text-muted-foreground leading-relaxed">
-                        {project.challenge}
-                      </p>
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-primary mb-2">
-                        La Solución
-                      </h4>
-                      <p className="text-muted-foreground leading-relaxed">
-                        {project.solution}
-                      </p>
-                    </div>
+                  {/* Resumen de puntos clave */}
+                  <div className="grid md:grid-cols-3 gap-4 mb-6">
+                    {project.highlights.map((highlight, idx) => (
+                      <div
+                        key={idx}
+                        className="bg-secondary/30 rounded-md p-4 border border-border/50"
+                      >
+                        <h4 className="font-bold text-sm mb-1 text-foreground">
+                          {highlight.title}
+                        </h4>
+                        <p className="text-xs text-muted-foreground leading-relaxed line-clamp-3">
+                          {highlight.description}
+                        </p>
+                      </div>
+                    ))}
                   </div>
 
-                  <div className="space-y-4 mb-6">
-                    <h4 className="font-bold text-primary">
-                      Destacados Técnicos
-                    </h4>
-                    <div className="grid gap-4">
-                      {project.highlights.map((highlight, idx) => (
-                        <div
-                          key={idx}
-                          className="bg-secondary/30 rounded p-4 border border-border/50"
-                        >
-                          <h5 className="font-bold mb-1">{highlight.title}</h5>
-                          <p className="text-sm text-muted-foreground">
-                            {highlight.description}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
+                  {/* Stack tecnológico */}
+                  <div className="flex flex-wrap gap-2 mb-6">
+                    {project.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2.5 py-1 bg-secondary/60 rounded text-xs font-medium text-foreground"
+                      >
+                        {tech}
+                      </span>
+                    ))}
                   </div>
+                </div>
 
-                  <div className="mb-6">
-                    <h4 className="font-bold text-primary mb-3">Tecnologías</h4>
-                    <div className="flex flex-wrap gap-2">
-                      {project.technologies.map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-3 py-1 bg-secondary/50 rounded text-sm text-foreground"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap gap-4">
-                    <Link
-                      href={`/proyectos/${project.slug}`}
-                      className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded font-medium hover:opacity-90 transition-opacity"
-                    >
-                      Ver Caso de Estudio <ArrowRight className="w-4 h-4" />
-                    </Link>
+                {/* Acciones */}
+                <div className="flex flex-wrap gap-3 pt-4 border-t border-border/60">
+                  <Link
+                    href={`/proyectos/${project.slug}`}
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-md text-sm font-medium hover:opacity-90 transition-opacity"
+                  >
+                    Ver Caso de Estudio <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 border border-border rounded-md text-sm font-medium hover:border-primary transition-colors"
+                  >
+                    Ver Código <ExternalLink className="w-4 h-4" />
+                  </a>
+                  {project.demo && (
                     <a
-                      href={project.github}
+                      href={project.demo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2 border border-border rounded font-medium hover:border-primary transition-colors"
+                      className="inline-flex items-center gap-2 px-4 py-2 border border-primary text-primary rounded-md text-sm font-medium hover:bg-primary/10 transition-colors"
                     >
-                      Ver Código <ExternalLink className="w-4 h-4" />
+                      Ver Demo <ExternalLink className="w-4 h-4" />
                     </a>
-                    {project.demo && (
-                      <a
-                        href={project.demo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-4 py-2 border border-primary text-primary rounded font-medium hover:bg-primary/10 transition-colors"
-                      >
-                        Ver Demo <ExternalLink className="w-4 h-4" />
-                      </a>
-                    )}
-                  </div>
+                  )}
                 </div>
               </article>
             ))}
@@ -316,26 +363,34 @@ export default function PortfolioPage() {
         {/* Certificate Section */}
         <section id="certificate" className="space-y-8 scroll-mt-24">
           <h2 className="text-3xl font-bold">Certificados</h2>
-          <div className="space-y-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {certificates.map((cert, idx) => (
-              <div key={idx} className="border-l-2 border-primary pl-6 pb-6">
-                <div className="flex justify-between items-start mb-2">
-                  <div>
-                    <h3 className="text-xl font-bold">{cert.title}</h3>
-                    <p className="text-primary font-medium">{cert.company}</p>
+              <div
+                key={idx}
+                className="bg-card border border-border rounded-lg p-6 flex flex-col justify-between hover:border-primary/60 transition-colors"
+              >
+                <div>
+                  <div className="flex justify-between items-start gap-2 mb-2">
+                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-secondary text-muted-foreground">
+                      {cert.period}
+                    </span>
                   </div>
-                  <span className="text-muted-foreground text-sm whitespace-nowrap">
-                    {cert.period}
-                  </span>
+                  <h3 className="text-lg font-bold leading-snug mb-1">
+                    {cert.title}
+                  </h3>
+                  <p className="text-primary text-sm font-medium mb-3">
+                    {cert.company}
+                  </p>
+                  <p className="text-muted-foreground text-sm leading-relaxed mb-6">
+                    {cert.description}
+                  </p>
                 </div>
-                <p className="text-muted-foreground leading-relaxed">
-                  {cert.description}
-                </p>
+
                 <a
                   href={cert.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 mt-5 bg-primary text-primary-foreground rounded font-medium hover:opacity-90 transition-opacity"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-secondary hover:bg-primary hover:text-primary-foreground text-foreground rounded-md text-sm font-medium transition-colors w-full"
                 >
                   Ver Certificado <ExternalLink className="w-4 h-4" />
                 </a>

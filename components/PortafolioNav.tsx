@@ -2,12 +2,13 @@
 
 import { useEffect, useState } from "react";
 
-const SECTIONS = ["about", "skills", "experience", "projects", "certificate"] as const;
+const SECTIONS = ["about", "skills", "experience", "education", "projects", "certificate"] as const;
 
 const SECTION_LABELS: Record<(typeof SECTIONS)[number], string> = {
   about: "Sobre mí",
   skills: "Habilidades",
   experience: "Experiencia",
+  education: "Educación",
   projects: "Proyectos",
   certificate: "Certificados",
 };
