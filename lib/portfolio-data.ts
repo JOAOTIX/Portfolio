@@ -24,7 +24,7 @@ export const projects: Project[] = [
   {
     id: 1,
     slug: "clinica-odontologica-full-stack",
-    title: "Clínica Odontológica Full-Stack",
+    title: "Clínica Odontológica",
     shortDescription:
       "Plataforma clínica full-stack con Java 17, Spring Boot, React, TypeScript y Docker para gestión de citas y control de acceso RBAC.",
     description:
@@ -70,7 +70,7 @@ export const projects: Project[] = [
   {
     id: 2,
     slug: "tuberias-peruanito",
-    title: "Tuberías Peruanito",
+    title: "Tuberías Peruanito (E-commerce & Dashboard Administrativo)",
     shortDescription:
       "E-commerce y dashboard administrativo en Java Spring Boot, React y MySQL containerizado con Docker para gestión de inventarios y cotizaciones.",
     description:
@@ -115,7 +115,7 @@ export const projects: Project[] = [
   {
     id: 3,
     slug: "calculadora-horas-jornadas",
-    title: "Calculadora de Horas y Jornadas (PWA)",
+    title: "Calculadora de Horas y Pagos (PWA)",
     shortDescription:
       "Aplicación web progresiva en React, TypeScript y Tailwind CSS para el control de jornadas laborales, cálculo de pagos y exportación estilizada a Excel.",
     description:
