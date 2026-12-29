@@ -65,7 +65,7 @@ export const projects: Project[] = [
     ],
     github: "https://github.com/Clinica-Odontologica/Clinica-odotologica-backend",
     demo: "",
-    lastModified: "2026-11-25",
+    lastModified: "2026-12-29",
   },
   {
     id: 2,
@@ -110,7 +110,7 @@ export const projects: Project[] = [
     ],
     github: "https://github.com/Project-Peruvian-Shop/tp-backend",
     demo: "https://tuberiasperuanito.com/",
-    lastModified: "2026-11-25",
+    lastModified: "2026-12-29",
   },
   {
     id: 3,
@@ -152,7 +152,7 @@ export const projects: Project[] = [
     ],
     github: "https://github.com/JOAOTIX/Calculardor.pago",
     demo: "https://calculardora-pago.vercel.app/",
-    lastModified: "2026-12-08",
+    lastModified: "2026-12-29",
   },
 ];
 
