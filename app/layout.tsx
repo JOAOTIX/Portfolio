@@ -88,7 +88,7 @@ export const metadata: Metadata = {
 const profilePageJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
-  dateModified: "2026-12-29",
+  dateModified: "2026-12-30",
   mainEntity: {
     "@type": "Person",
     name: "Joao Urteaga Sanchez",
