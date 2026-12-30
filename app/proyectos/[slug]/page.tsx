@@ -8,6 +8,8 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
+const baseUrl = SITE_URL.replace(/\/$/, "");
+
 export async function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
 }
@@ -18,6 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!project) return { title: "Proyecto no encontrado" };
 
+
   return {
     title: project.title,
     description: project.shortDescription,
@@ -27,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: `${project.title} | Joao Urteaga Sanchez`,
       description: project.shortDescription,
-      url: `${SITE_URL}/proyectos/${project.slug}`,
+      url: `${baseUrl}/proyectos/${project.slug}`,
       type: "article",
       images: [{ url: "/og-image.png", width: 1200, height: 630, alt: project.title }],
     },
@@ -47,7 +50,7 @@ const projectJsonLd = [
       name: project.title,
       description: project.description,
       codeRepository: project.github,
-      url: `${SITE_URL}/proyectos/${project.slug}`,
+      url: `${baseUrl}/proyectos/${project.slug}`,
       dateModified: project.lastModified,
       programmingLanguage: project.technologies,
       author: {
@@ -70,13 +73,13 @@ const projectJsonLd = [
           "@type": "ListItem",
           position: 2,
           name: "Proyectos",
-          item: `${SITE_URL}/#projects`,
+          item: `${baseUrl}/#projects`,
         },
         {
           "@type": "ListItem",
           position: 3,
           name: project.title,
-          item: `${SITE_URL}/proyectos/${project.slug}`,
+          item: `${baseUrl}/proyectos/${project.slug}`,
         },
       ],
     },

@@ -20,6 +20,8 @@ export interface Project {
 
 export const SITE_URL = "https://joao-urteaga-dev.vercel.app/";
 
+
+
 export const projects: Project[] = [
   {
     id: 1,
@@ -65,7 +67,7 @@ export const projects: Project[] = [
     ],
     github: "https://github.com/Clinica-Odontologica/Clinica-odotologica-backend",
     demo: "",
-    lastModified: "2026-12-29",
+    lastModified: "2026-12-30T08:30:00-05:00",
   },
   {
     id: 2,
@@ -110,7 +112,7 @@ export const projects: Project[] = [
     ],
     github: "https://github.com/Project-Peruvian-Shop/tp-backend",
     demo: "https://tuberiasperuanito.com/",
-    lastModified: "2026-12-29",
+    lastModified: "2026-12-30T08:30:00-05:00",
   },
   {
     id: 3,
@@ -152,7 +154,7 @@ export const projects: Project[] = [
     ],
     github: "https://github.com/JOAOTIX/Calculardor.pago",
     demo: "https://calculardora-pago.vercel.app/",
-    lastModified: "2026-12-29",
+    lastModified: "2026-12-30T08:30:00-05:00",
   },
 ];
 

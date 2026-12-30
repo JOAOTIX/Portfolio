@@ -15,6 +15,8 @@ const geistMono = Geist_Mono({
   variable: "--font-mono",
 });
 
+const baseUrl = SITE_URL.replace(/\/$/, "");
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: "Joao Urteaga Sanchez",
@@ -88,13 +90,13 @@ export const metadata: Metadata = {
 const profilePageJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
-  dateModified: "2026-12-30",
+  dateModified: "2026-12-30T08:30:00-05:00",
   mainEntity: {
     "@type": "Person",
     name: "Joao Urteaga Sanchez",
     jobTitle: "Full Stack Developer",
     url: SITE_URL,
-    image: `${SITE_URL}/og-image.png`,
+    image: `${baseUrl}/og-image.png`,
     email: "mailto:joao.software.dev@gmail.com",
     worksFor: {
       "@type": "Organization",
