@@ -40,20 +40,47 @@ export default async function ProjectDetailPage({ params }: Props) {
 
   if (!project) notFound();
 
-  const projectJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareSourceCode",
-    name: project.title,
-    description: project.description,
-    codeRepository: project.github,
-    url: `${SITE_URL}/proyectos/${project.slug}`,
-    programmingLanguage: project.technologies,
-    author: {
-      "@type": "Person",
-      name: "Joao Urteaga Sanchez",
-      url: SITE_URL,
+const projectJsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      name: project.title,
+      description: project.description,
+      codeRepository: project.github,
+      url: `${SITE_URL}/proyectos/${project.slug}`,
+      dateModified: project.lastModified,
+      programmingLanguage: project.technologies,
+      author: {
+        "@type": "Person",
+        name: "Joao Urteaga Sanchez",
+        url: SITE_URL,
+      },
     },
-  };
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Inicio",
+          item: SITE_URL,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Proyectos",
+          item: `${SITE_URL}/#projects`,
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: project.title,
+          item: `${SITE_URL}/proyectos/${project.slug}`,
+        },
+      ],
+    },
+  ];
 
   return (
     <div className="min-h-screen bg-background text-foreground">

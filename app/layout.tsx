@@ -88,7 +88,7 @@ export const metadata: Metadata = {
 const profilePageJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
-  dateModified: "2026-11-25",
+  dateModified: "2026-12-29",
   mainEntity: {
     "@type": "Person",
     name: "Joao Urteaga Sanchez",
@@ -96,6 +96,20 @@ const profilePageJsonLd = {
     url: SITE_URL,
     image: `${SITE_URL}/og-image.png`,
     email: "mailto:joao.software.dev@gmail.com",
+    worksFor: {
+      "@type": "Organization",
+      name: "Movil Bus S.A.C.",
+    },
+    alumniOf: [
+      {
+        "@type": "EducationalOrganization",
+        name: "Universidad Tecnológica del Perú (UTP)",
+      },
+      {
+        "@type": "EducationalOrganization",
+        name: "SENATI",
+      },
+    ],
     address: {
       "@type": "PostalAddress",
       addressLocality: "Lima",
@@ -110,6 +124,8 @@ const profilePageJsonLd = {
       "TypeScript",
       "Docker",
       "SQL",
+      "PL/SQL",
+      "AWS",
     ],
     sameAs: [
       "https://github.com/JOAOTIX",
@@ -117,12 +133,13 @@ const profilePageJsonLd = {
     ],
   },
 };
+
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "Joao Urteaga Sanchez",
   alternateName: "Joao Urteaga Dev",
-  url: "https://joao-urteaga-dev.vercel.app/",
+  url: SITE_URL,
 };
 
 export default function RootLayout({

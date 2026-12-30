@@ -37,7 +37,7 @@ export function PortfolioNav() {
   }, []);
 
   return (
-    <nav className="sticky top-0 border-b border-border bg-background/80 backdrop-blur-sm z-40">
+    <nav className="sticky top-0 border-b border-border bg-background/80 backdrop-blur-sm z-40" aria-label="Navegación principal">
       <div className="max-w-6xl mx-auto px-6">
         <div className="flex gap-8 overflow-x-auto">
           {SECTIONS.map((section) => (

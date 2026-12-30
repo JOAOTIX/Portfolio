@@ -18,7 +18,7 @@ export interface Project {
   lastModified: string;
 }
 
-export const SITE_URL = "https://joao-urteaga-dev.vercel.app";
+export const SITE_URL = "https://joao-urteaga-dev.vercel.app/";
 
 export const projects: Project[] = [
   {

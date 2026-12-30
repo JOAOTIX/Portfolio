@@ -10,7 +10,7 @@ import {
   GraduationCap,
   Briefcase,
 } from "lucide-react";
-import { PortfolioNav } from "@/components/PortafolioNav";
+import { PortfolioNav } from "../components/PortfolioNav";
 import {
   projects,
   skills,
